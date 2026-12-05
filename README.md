@@ -6,38 +6,28 @@ Cada versão tem seu próprio banco de dados.
 As duas reutilizam o código das regras de negócio, mas não compartilham
 os dados. Um pedido criado no SOAP não aparece automaticamente no REST.
 
-```mermaid
 flowchart LR
-    subgraph SOAP["versão SOAP ― localhost:8080/restaurante"]
-        A["Administração / Swing "] --> |SOAP/XML| S["Serviços SOAP / Tomcat 10.1 + Metro"]
-        G["Garçom / Swing: registra pedidos"] --> |SOAP/XML| S
-
+    subgraph SOAP["Versão SOAP - localhost:8080/restaurante"]
+        A["Administração / Swing"] -->|SOAP/XML| S["Serviços SOAP / Tomcat 10.1 + Metro"]
+        G["Garçom / Swing: registra pedidos"] -->|SOAP/XML| S
         WS["Celular: cardápio SOAP"] -->|HTTP/JSON público| B["BFF Servlet no Tomcat"]
-
         S --> US["Casos de uso / aplicação SOAP"]
         B --> US
-
-        US --> DS["Domínio puro Java 18"]
-        US --> PS["Porta Repositório / Sessão]
-
+        US --> DS["Domínio puro Java 17"]
+        US --> PS["Porta Repositório / Sessão"]
         JS["JDBC + Flyway da versão SOAP"] -. implementa .-> PS
-        JS --> DSB[("MySQL: restaurante_soap")]
+        JS --> DBS[("MySQL: restaurante_soap")]
     end
 
     subgraph REST["Versão REST - localhost:8081"]
         T["Swagger UI / cliente HTTP: testes de pedidos"] -->|HTTP/JSON autenticado| R["Spring Boot REST"]
-
         WR["Celular: cardápio REST"] -->|HTTP/JSON público| R
-
         R --> UR["Casos de uso / aplicação REST"]
-
-        UR --> DR["Dominio puro Java 18"]
-        UR --> PR["Porta Repositorio / Sessao"]
-
-        JR["JDBC + Flyway da versao REST"] -. implementa .-> PR
-        JR --> DBR["MySQL: restaurante_rest"]
+        UR --> DR["Domínio puro Java 17"]
+        UR --> PR["Porta Repositório / Sessão"]
+        JR["JDBC + Flyway da versão REST"] -. implementa .-> PR
+        JR --> DBR[("MySQL: restaurante_rest")]
     end
-```
 
 ##  Onde o Garçom faz o pedido?
 
