@@ -8,7 +8,7 @@ os dados. Um pedido criado no SOAP não aparece automaticamente no REST.
 
 ```mermaid
 flowchart LR
-    subgraph SOAP["versão SOAP - localhost:8080/restaurante"]
+    subgraph SOAP["versão SOAP ― localhost:8080/restaurante"]
         A["Administração / Swing "] --> |SOAP/XML| S["Serviços SOAP / Tomcat 10.1 + Metro"]
         G["Garçom / Swing: registra pedidos"] --> |SOAP/XML| S
 
