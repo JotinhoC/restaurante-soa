@@ -6,6 +6,7 @@ Cada versão tem seu próprio banco de dados.
 As duas reutilizam o código das regras de negócio, mas não compartilham
 os dados. Um pedido criado no SOAP não aparece automaticamente no REST.
 
+```mermaid
 flowchart LR
     subgraph SOAP["Versão SOAP - localhost:8080/restaurante"]
         A["Administração / Swing"] -->|SOAP/XML| S["Serviços SOAP / Tomcat 10.1 + Metro"]
@@ -28,6 +29,7 @@ flowchart LR
         JR["JDBC + Flyway da versão REST"] -. implementa .-> PR
         JR --> DBR[("MySQL: restaurante_rest")]
     end
+```
 
 ##  Onde o Garçom faz o pedido?
 
