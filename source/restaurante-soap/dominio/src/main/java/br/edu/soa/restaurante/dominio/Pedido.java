@@ -1,5 +1,5 @@
 // Finalidade: Representar a conta de uma mesa e calcular seu total pelos itens.
-package br.du.soa.restaurante.dominio;
+package br.edu.soa.restaurante.dominio;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;

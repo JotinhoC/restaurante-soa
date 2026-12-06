@@ -1,4 +1,4 @@
-package br.du.soa.restaurante.dominio;
+package br.edu.soa.restaurante.dominio;
 
 public record Categoria(
 	    // Identificação técnica da categoria.

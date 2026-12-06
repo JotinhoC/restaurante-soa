@@ -14,6 +14,7 @@
   <modules>
 
   <module>dominio</module>
+  <module>aplicacao</module>
   </modules>
   <!-- Valores reutilizáveis. A escrita ${nome} consulta uma propriedade. -->
   <properties>
