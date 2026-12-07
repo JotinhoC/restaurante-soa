@@ -18,6 +18,7 @@
   <module>infraestrutura</module>
   <module>contrato</module>
   <module>servidor</module>
+  <module>desktop</module>
   </modules>
   <!-- Valores reutilizáveis. A escrita ${nome} consulta uma propriedade. -->
   <properties>
